@@ -43,7 +43,7 @@
 
     function show(message) { status.textContent = message; status.hidden = false; }
     function hide() { status.hidden = true; }
-    function clock() { document.getElementById('clock').textContent = new Intl.DateTimeFormat('ru-RU', { hour:'2-digit', minute:'2-digit', hour12:false }).format(new Date()); }
+    function clock() { document.getElementById('clock').textContent = new Intl.DateTimeFormat('ru-RU', { timeZone:'Europe/Podgorica', hour:'2-digit', minute:'2-digit', hour12:false }).format(new Date()); }
     function updateHours() {
       const hours = getBarStatus(new Date(), 'Europe/Podgorica');
       document.getElementById('hours-label').textContent = hours.label;
