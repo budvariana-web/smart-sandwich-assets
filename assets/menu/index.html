@@ -503,8 +503,8 @@
     /* All dates and the header clock use the cafe's local time, not the TV's
        potentially misconfigured timezone. */
     function updateHeaderClock() {
-      $('header-clock').textContent = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Europe/Podgorica', hour: '2-digit', minute: '2-digit', hour12: false
+      $('header-clock').textContent = new Intl.DateTimeFormat(TIME_LOCALE, {
+        timeZone: 'Europe/Podgorica', weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false
       }).format(new Date());
     }
     updateHeaderClock();
