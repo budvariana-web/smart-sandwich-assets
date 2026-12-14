@@ -57,17 +57,17 @@ max_centered('ELEKTRIČNI POGON', H - 373, 35, 'Arial-Bold', HexColor('#138a43')
 max_centered('EUR 8 000', H - 475, 100, 'Arial-Bold', HexColor('#1c69d4'))
 centered('110-140 km  •  STVARNI DOMET', H - 505, 19, 'Arial-Bold', HexColor('#138a43'))
 
-# Priority 3: facts use pictograms rather than visual divider lines.
-facts = [(105, calendar_icon, '2014', 24), (235, odometer_icon, '82 000 km', 21), (365, power_icon, '60 kW / 82 hp', 17), (495, battery_icon, '18 kWh / 16.8', 16)]
-for x, icon, value, size in facts:
-    icon(x, H - 544)
+# Priority 3: a vertical pictogram column sits left of the QR code.
+facts = [(H - 540, calendar_icon, '2014', 24), (H - 591, odometer_icon, '82 000 km', 21), (H - 642, power_icon, '60 kW / 82 hp', 17), (H - 693, battery_icon, '18 kWh / 16.8', 16)]
+for y, icon, value, size in facts:
+    icon(88, y)
     c.setFont('Arial-Bold', size); c.setFillColor(black)
-    c.drawCentredString(x, H - 582, value)
+    c.drawString(120, y - size / 3, value)
 
-# The QR uses the remaining central area at a practical scan size.
-c.drawImage(str(QR), (W - 190) / 2, H - 751, 190, 190, mask='auto')
-centered('SKENIRAJTE ZA DETALJNU PONUDU', H - 773, 13, 'Arial-Bold')
-centered('+382 67 354 112', H - 800, 20, 'Arial-Bold')
-centered('Telefon  -  Viber  -  WhatsApp', H - 821, 13, 'Arial')
+# QR occupies the right half; contact stays prominent across the full bottom width.
+c.drawImage(str(QR), 330, H - 727, 200, 200, mask='auto')
+centered('SKENIRAJTE ZA DETALJNU PONUDU', H - 750, 13, 'Arial-Bold')
+centered('+382 67 354 112', H - 780, 30, 'Arial-Bold')
+centered('Telefon  -  Viber  -  WhatsApp', H - 806, 19, 'Arial')
 c.save()
 print(OUT)
