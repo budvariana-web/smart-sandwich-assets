@@ -14,7 +14,9 @@ function doGet(e) {
 
 function initialize() {
   ensureSheets_();
-  return summary_();
+  var data = summary_();
+  writeDashboard_(data);
+  return data;
 }
 
 function recordEvent_(p) {
