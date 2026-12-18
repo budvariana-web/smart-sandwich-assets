@@ -54,7 +54,7 @@ max_centered('PRODAJE SE', H - 148, 94, 'Arial-Bold', white)
 max_centered('VOLKSWAGEN', H - 248, 48, 'Arial-Bold', HexColor('#1c69d4'))
 max_centered('e-up!', H - 327, 86, 'Arial', black)
 max_centered('ELEKTRIČNI POGON', H - 373, 35, 'Arial-Bold', HexColor('#138a43'))
-max_centered('EUR 8 000', H - 475, 100, 'Arial-Bold', HexColor('#1c69d4'))
+max_centered('EUR 7 400', H - 475, 100, 'Arial-Bold', HexColor('#1c69d4'))
 centered('110-140 km  •  STVARNI DOMET', H - 505, 19, 'Arial-Bold', HexColor('#138a43'))
 
 # Priority 3: a vertical pictogram column sits left of the QR code.
