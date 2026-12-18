@@ -1,0 +1,33 @@
+(() => {
+  const API = 'https://script.google.com/macros/s/AKfycbxdagtQuiwRKim3tIAtxmKp6F4eeFBnWyKr4sRaETw_meX0MQj_u1rH9IsOpzea4rOXmQ/exec';
+  const slug = document.documentElement.dataset.vehicleSlug;
+  if (!slug) return;
+  const labels = { 'sr-Latn-ME': 'posjeta', ru: 'просмотров', tr: 'ziyaret', sq: 'vizita', en: 'visits' };
+  const now = Date.now();
+  const makeId = () => (crypto.randomUUID ? crypto.randomUUID().replaceAll('-', '') : `${now}${Math.random().toString(36).slice(2)}`);
+  const visitorKey = 'vehicle-sales-visitor-id';
+  const visitor = localStorage.getItem(visitorKey) || makeId();
+  localStorage.setItem(visitorKey, visitor);
+  const sessionKey = `vehicle-sales-session-${slug}`;
+  let session = JSON.parse(sessionStorage.getItem(sessionKey) || 'null');
+  const freshSession = !session || now - session.last > 30 * 60 * 1000;
+  if (freshSession) session = { id: makeId(), last: now };
+  session.last = now;
+  sessionStorage.setItem(sessionKey, JSON.stringify(session));
+  const counter = document.querySelector('[data-visit-count]');
+  const endpoint = (action, extra = {}) => `${API}?${new URLSearchParams({ action, vehicle: slug, visitor, session: session.id, path: location.pathname, ...extra })}`;
+  const render = count => {
+    if (!counter) return;
+    const label = labels[document.documentElement.lang] || labels.en;
+    counter.textContent = `${count.toLocaleString()} ${label}`;
+  };
+  const loadCount = () => fetch(endpoint('count')).then(r => r.json()).then(d => d.ok && render(d.visits)).catch(() => {});
+  const record = (event, detail = '') => fetch(endpoint('event', { event, detail })).then(r => r.json()).then(d => d.ok && render(d.visits)).catch(() => {});
+  loadCount();
+  if (freshSession) record('visit');
+  let activeMs = 0, attentiveSent = false, lastTick = Date.now(), interacted = false;
+  const engagement = () => Math.max(document.documentElement.scrollTop, document.body.scrollTop) / Math.max(1, document.documentElement.scrollHeight - innerHeight) >= .5 || interacted;
+  setInterval(() => { const tick = Date.now(); if (document.visibilityState === 'visible') activeMs += tick - lastTick; lastTick = tick; if (!attentiveSent && activeMs >= 15000 && engagement()) { attentiveSent = true; record('attentive', '15s+engaged'); } }, 1000);
+  document.addEventListener('click', e => { if (e.target.closest('.gallery, .contact-actions, .phone')) interacted = true; });
+  new MutationObserver(() => { if (counter) loadCount(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
