@@ -54,7 +54,16 @@ max_centered('PRODAJE SE', H - 148, 94, 'Arial-Bold', white)
 max_centered('VOLKSWAGEN', H - 248, 48, 'Arial-Bold', HexColor('#1c69d4'))
 max_centered('e-up!', H - 327, 86, 'Arial', black)
 max_centered('ELEKTRIČNI POGON', H - 373, 35, 'Arial-Bold', HexColor('#138a43'))
-max_centered('€ 7 400', H - 475, 100, 'Arial-Bold', HexColor('#1c69d4'))
+# Currency mark: 25% smaller than the amount and colour-highlighted.
+amount = '7 400'
+amount_size = 100
+symbol_size = amount_size * 0.75
+symbol_width = stringWidth('€', 'Arial-Bold', symbol_size)
+gap = 14
+amount_width = stringWidth(amount, 'Arial-Bold', amount_size)
+price_x = (W - symbol_width - gap - amount_width) / 2
+c.setFont('Arial-Bold', symbol_size); c.setFillColor(HexColor('#138a43')); c.drawString(price_x, H - 475, '€')
+c.setFont('Arial-Bold', amount_size); c.setFillColor(HexColor('#1c69d4')); c.drawString(price_x + symbol_width + gap, H - 475, amount)
 centered('110-140 km  •  STVARNI DOMET', H - 505, 19, 'Arial-Bold', HexColor('#138a43'))
 
 # Priority 3: a vertical pictogram column sits left of the QR code.
